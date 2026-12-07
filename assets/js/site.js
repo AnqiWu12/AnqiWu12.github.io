@@ -113,7 +113,8 @@ function mediaFor(url, title) {
   if (m) return `<iframe class="media" src="https://www.youtube-nocookie.com/embed/${m[1]}" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
   m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (m) return `<iframe class="media" src="https://player.vimeo.com/video/${m[1]}" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  if (/soundcloud\.com\//.test(url)) {
+  // short share links (on.soundcloud.com) can't load in the player, so they become a button
+  if (/soundcloud\.com\//.test(url) && !/on\.soundcloud\.com/.test(url)) {
     const src = "https://w.soundcloud.com/player/?url=" + encodeURIComponent(url) +
       "&color=%231f1e1c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false";
     return `<iframe class="media-audio" src="${src}" title="${esc(title)}" loading="lazy" allow="autoplay"></iframe>`;
@@ -134,6 +135,7 @@ function mediaFor(url, title) {
     [/itch\.io/, "Play on itch.io"],
     [/instagram\.com/, "See more on Instagram"],
     [/calendar\.mit\.edu/, "View the event at MIT"],
+    [/soundcloud\.com/, "Listen on SoundCloud"],
     [/spotify\.com/, "Listen on Spotify"],
     [/music\.163\.com/, "Listen on NetEase Cloud Music"],
     [/bandcamp\.com/, "Listen on Bandcamp"]
