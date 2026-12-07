@@ -332,10 +332,11 @@ const WORKS = [
     tools: [],
     image: "",
     media: "audio+score",
-    link: "",
+    link: "https://api.soundcloud.com/tracks/2451903084?secret_token=s-iY3ZDKSyT98",
+    captions: ["Orchestra mockup"],
     link2: "",
     images: [],
-    pending: "Coming at the end of the semester",
+    pending: "",
     summary: "The ending theme from Pokémon Gold and Silver, rearranged for orchestra.",
     notes: [],
     featured: false
@@ -415,7 +416,8 @@ const WORKS = [
     pending: "",
     credit: "BIAI Final Exhibition \u201cWindows\u201d, 22 Fenway, Boston, December 4\u20135, 2026.",
     summary: "An interactive audiovisual installation. A private, curtained space to hold, not express, what you feel.",
-    notes: ["You speak, sigh or hum. The system listens only to the texture and energy of your voice, never its meaning, and leaves no trace. Your voice summons a mist out of silence; a wave of the hand over a real, empty diary releases it into an abstract book on screen, where it dissolves."],
+    notes: [],
+    sections: [{"heading": "Concept", "paras": ["A Place to Hold is a reverse diary. A diary asks you to put your feelings into words and keep them. This installation asks for neither. Visitors step into a private, curtained booth and use only their voice, speaking, sighing or humming, to give shape to whatever they are carrying.", "The system never records what they say and never tries to understand it. It listens only to how the voice sounds, its texture and energy, and turns that into light and sound. Then it lets everything go. Nothing is saved."]}, {"heading": "Why I Made It", "paras": ["Journaling has never worked for me. When I try to organize a feeling into sentences, the raw emotion gets lost, and my attention moves to how well I am writing. Knowing that the words will stay on the page also makes me afraid of being read, so I hold back.", "I wanted a space without these barriers: no language, no judgment and no trace. The goal is not to express or explain a feeling, only to hold it for a moment. The piece was shown in the Berklee Interdisciplinary Arts Institute final exhibition, whose theme was “Windows”."]}, {"heading": "Experience", "list": ["The booth is a quiet, dimly lit corner closed off by curtains. On the table sit a microphone, a white lamp and a real, empty diary, in front of a sheer cloth screen.", "When a visitor makes a sound, a mist of light rises out of the silence on the screen. The energy and tone of their voice shape how the mist forms and what color it glows.", "Their voice comes back to them dissolved and transformed, while a soft environmental score builds up in layers the longer they stay.", "When they are ready, they lower or wave a hand over the open diary. The gesture releases the mist into an outline of a book on the screen, where it slowly dissolves."]}, {"heading": "Design", "list": ["The book on screen is a simple white line drawing, and the mist never takes a clear shape, so there are no words or symbols to read. The visitor’s feeling stays theirs.", "The image is projected onto sheer cloth, so the mist seems to float in the air of the booth.", "The setting is calm and meditative, so that the space feels safe to make a sound in."]}, {"heading": "Technical System", "list": ["Listening: TouchDesigner analyzes the microphone signal in real time and extracts two values, energy (how loud) and brightness (the tone color). It also processes the visitor’s voice into the dissolved sound they hear.", "Visuals: Built in Unreal Engine. The voice data drives a particle system that forms the mist, which is released into the book outline.", "Gesture: A distance sensor hidden inside the diary is read by an Arduino. When a hand comes close, the signal goes through TouchDesigner to Unreal and triggers the release.", "Sound: An environmental score built in Wwise, with layers that enter as the visitor interacts more. This sits under the visitor’s own voice, which responds immediately.", "Connection: All parts talk to each other over OSC.", "Development: The first prototype rendered the visuals in TouchDesigner. On the advice of my instructor, Neil Leonard, I moved them into Unreal Engine for stability and kept TouchDesigner as the listening layer.", "Hardware: Microphone, Focusrite audio interface, two speakers, laptop, projector, Arduino with a distance sensor, a white diary box, a lamp and sheer cloth."]}],
     featured: false
   },
   {
