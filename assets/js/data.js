@@ -217,7 +217,7 @@ const WORKS = [
     tools: ["Logic Pro"],
     image: "",
     media: "video",
-    link: "https://youtu.be/y0xbwqIkwI4",
+    link: "https://youtu.be/y0xbwqIkwI4?t=322",
     link2: "",
     images: [],
     pending: "",

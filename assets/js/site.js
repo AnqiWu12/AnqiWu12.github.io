@@ -110,7 +110,10 @@ function exhibit(work) {
 function mediaFor(url, title) {
   if (!url) return "";
   let m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([\w-]{11})/);
-  if (m) return `<iframe class="media" src="https://www.youtube-nocookie.com/embed/${m[1]}" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  if (m) {
+    const t = url.match(/[?&](?:t|start)=(\d+)/);   // start time, e.g. &t=322 starts at 5:22
+    return `<iframe class="media" src="https://www.youtube-nocookie.com/embed/${m[1]}${t ? "?start=" + t[1] : ""}" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  }
   m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (m) return `<iframe class="media" src="https://player.vimeo.com/video/${m[1]}" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
   // short share links (on.soundcloud.com) can't load in the player, so they become a button
